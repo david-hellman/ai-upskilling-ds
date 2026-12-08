@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>From Figma to DESIGN.md – Workshop setup</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{
+  --black:#000;--white:#fff;--purple:#A29AFF;--dpurple:#785AF2;--lpurple:#C6C6FF;
+  --yellow:#FFF400;--beige:#FFF0E6;--muted:#595959;
+  --body:'Proxima Nova','Inter','DM Sans',system-ui,sans-serif;
+  --display:'Video','Playfair Display',Georgia,serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;border-radius:0}
+html,body{height:100%;background:#111;overflow:hidden;font-family:var(--body)}
+#viewport{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#stage{width:1920px;height:1080px;position:relative;transform-origin:center center;flex:none;background:#fff;overflow:hidden}
+.slide{position:absolute;inset:0;padding:100px 120px;display:none;flex-direction:column;line-height:1.3;color:var(--black)}
+.slide.active{display:flex}
+.bg-purple{background:var(--purple)}
+.bg-yellow{background:var(--yellow)}
+.bg-black{background:var(--black);color:#fff}
+.bg-beige{background:var(--beige)}
+.tag{font-size:26px;font-weight:500;text-transform:uppercase;letter-spacing:.03em;color:var(--dpurple);margin-bottom:28px}
+.bg-purple .tag,.bg-yellow .tag{color:#000}
+.bg-black .tag{color:var(--purple)}
+h1{font-family:var(--display);font-weight:700;font-size:150px;line-height:1.05;text-transform:uppercase}
+h2{font-size:84px;font-weight:700;line-height:1.1;margin-bottom:56px;max-width:1500px}
+h3{font-size:40px;font-weight:600;margin-bottom:16px}
+p,li{font-size:38px;font-weight:400}
+.sub{font-size:44px;margin-top:48px;max-width:1300px}
+ul{list-style-type:square;padding-left:44px}
+ul li{margin-bottom:22px;padding-left:10px}
+ul li::marker{color:var(--dpurple)}
+.bg-purple ul li::marker,.bg-yellow ul li::marker{color:#000}
+.footer{position:absolute;left:120px;right:120px;bottom:48px;display:flex;justify-content:space-between;font-size:22px;color:var(--muted)}
+.bg-purple .footer,.bg-yellow .footer{color:#000}
+.bg-black .footer{color:#aaa}
+.cols{display:grid;gap:48px;flex:1}
+.c2{grid-template-columns:1fr 1fr}
+.card{border:4px solid #000;padding:44px;background:#fff;box-shadow:10px 10px 0 0 #000}
+.card.p{background:var(--purple)}.card.y{background:var(--yellow)}.card.b{background:var(--beige)}
+.card p{font-size:34px}
+.todo{border:4px dashed #000;padding:36px;font-size:32px;background:rgba(255,255,255,.55)}
+.todo b{font-size:22px;letter-spacing:.03em;text-transform:uppercase;display:block;margin-bottom:10px;color:var(--dpurple)}
+/* steps */
+.step{display:grid;grid-template-columns:110px 1fr;gap:36px;align-items:start;margin-bottom:34px}
+.step .num{font-family:var(--display);font-weight:700;font-size:92px;line-height:.9;color:var(--dpurple)}
+.bg-purple .step .num,.bg-yellow .step .num{color:#000}
+.step p{font-size:46px;font-weight:600}
+.step small{display:block;font-size:30px;font-weight:400;margin-top:8px;opacity:.8}
+code,.kbd{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:.82em;background:var(--beige);border:3px solid #000;padding:0 10px;white-space:nowrap}
+.bg-yellow code,.bg-purple code{background:#fff}
+/* links */
+.lnk{color:var(--dpurple);font-weight:600;text-decoration:underline}
+.links{display:grid;grid-template-columns:repeat(3,1fr);gap:48px;margin-top:56px;border-top:4px solid #000;padding-top:32px}
+.links span{display:block;font-size:24px;font-weight:500;text-transform:uppercase;letter-spacing:.03em;color:var(--muted);margin-bottom:10px}
+.links .lnk{font-size:34px}
+/* GitHub mock-ups */
+.gh{border:4px solid #000;box-shadow:10px 10px 0 0 #000;background:#fff;font-size:26px}
+.gh-bar{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px 24px;border-bottom:4px solid #000;background:var(--beige)}
+.gh-bar .path{font-weight:700;font-size:28px}
+.gh-btn{display:inline-flex;align-items:center;gap:10px;border:3px solid #000;padding:8px 18px;font-weight:700;background:#fff;white-space:nowrap}
+.gh-btn.hl{background:var(--yellow)}
+.gh-menu{margin:18px 24px 24px auto;width:430px;border:3px solid #000;background:#fff;box-shadow:6px 6px 0 0 #000}
+.gh-menu div{padding:12px 20px;font-weight:600;border-bottom:3px solid #000}
+.gh-menu div:last-child{border-bottom:0;background:var(--yellow)}
+.gh-menu div.dim{font-weight:400;color:var(--muted)}
+.gh-body{padding:28px 30px}
+.gh-field{margin-bottom:24px}
+.gh-field label{display:block;font-size:20px;font-weight:600;text-transform:uppercase;letter-spacing:.03em;color:var(--muted);margin-bottom:8px}
+.gh-input{border:3px solid #000;padding:12px 16px;font-weight:600}
+.gh-check{display:flex;align-items:center;gap:16px;font-weight:600}
+.box{width:34px;height:34px;border:3px solid #000;flex:none;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:26px;line-height:1}
+.box.on{background:var(--yellow)}
+.radio{width:34px;height:34px;border:3px solid #000;border-radius:50%!important;flex:none;display:flex;align-items:center;justify-content:center}
+.radio.on::after{content:"";width:16px;height:16px;border-radius:50%!important;background:#000}
+.gh-opt{display:flex;align-items:center;gap:16px;font-weight:600;margin-bottom:12px}
+.gh-opt small{font-weight:400;color:var(--muted);font-size:22px}
+.tag-box{outline:5px solid var(--dpurple);outline-offset:6px}
+/* screenshots */
+.shot{border:4px solid #000;box-shadow:10px 10px 0 0 #000;background:#fff;overflow:hidden;display:flex}
+.shot img{display:block;width:100%;height:100%;object-fit:contain;object-position:top left}
+.shot.crop img{object-fit:cover;object-position:top left}
+.mini-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:40px;margin-top:44px}
+.mini-steps .step{grid-template-columns:70px 1fr;gap:18px;margin-bottom:0}
+.mini-steps .num{font-size:64px}
+.mini-steps .step p{font-size:30px}
+.mini-steps .step small{font-size:24px}
+.cmd{border:4px solid #000;box-shadow:10px 10px 0 0 #000;background:#2e3440;color:#fff;padding:28px 36px;font-family:'SF Mono',Menlo,Consolas,monospace;font-size:32px;line-height:1.7}
+.cmd .c{color:#8fbcbb}.cmd .p{color:#a3be8c}.cmd .d{color:#9aa5b8}
+/* two paths */
+.path{border:4px solid #000;box-shadow:10px 10px 0 0 #000;background:#fff;display:flex;flex-direction:column;min-height:0}
+.path .ph{font-family:var(--display);font-weight:700;font-size:40px;padding:14px 32px;background:var(--purple);border-bottom:4px solid #000}
+.path .pb{padding:26px 32px;display:flex;flex-direction:column;gap:14px}
+.path .step{grid-template-columns:64px 1fr;gap:16px;margin-bottom:0}
+.path .step .num{font-size:60px}
+.path .step p{font-size:34px}
+.path .step small{font-size:24px}
+.path .shot{box-shadow:none;border-width:3px}
+.path .cmd{font-size:30px;padding:14px 28px;box-shadow:none;border-width:3px}
+/* prompt */
+.prompt{position:relative;border:4px solid #000;box-shadow:10px 10px 0 0 var(--dpurple);background:#111;color:#fff;padding:28px 36px;font-family:'SF Mono',Menlo,Consolas,monospace;font-size:20px;line-height:1.5;white-space:pre-wrap}
+.prompt::before{content:'> ';color:var(--purple);font-weight:700}
+.prompt mark{background:var(--yellow);color:#000;font-weight:700;padding:0 6px}
+.prompt .copy{position:absolute;top:-58px;right:-4px;font:600 22px var(--body);background:var(--yellow);color:#000;border:3px solid #000;padding:6px 18px;cursor:pointer;white-space:normal}
+.prompt .copy:hover{background:var(--purple)}
+.prompt .copy.done{background:#a3be8c}
+/* nav */
+#bar{position:fixed;left:0;bottom:0;height:6px;background:var(--dpurple);transition:width .2s;z-index:5}
+#hint{position:fixed;right:14px;bottom:14px;color:#888;font:13px var(--body);z-index:5;opacity:0;transition:opacity .3s}
+body:hover #hint{opacity:1}
+</style>
+</head>
+<body>
+<div id="viewport"><div id="stage">
+
+<!-- 1 Cover -->
+<section class="slide bg-purple" style="justify-content:space-between">
+  <div class="tag">Netlight · AI upskilling</div>
+  <div>
+    <h1>From Figma<br>to DESIGN.md</h1>
+    <p class="sub">Hands-on workshop. First, let's get set up.</p>
+  </div>
+  <div style="font-size:30px;font-weight:500">Workshop setup</div>
+</section>
+
+<!-- 1b Prerequisites -->
+<section class="slide bg-beige">
+  <div class="tag">Before we start · Prerequisites</div>
+  <h2 style="font-size:72px;margin-bottom:36px">Check your tools</h2>
+  <p style="font-size:34px;margin-bottom:20px">Open a terminal and run these. Each should print a version number.</p>
+  <div class="cmd" style="margin-bottom:40px">
+    <div><span class="p">$</span> git --version</div>
+    <div><span class="p">$</span> node --version <span class="d">&nbsp;# v22.12 or newer</span></div>
+    <div><span class="p">$</span> npm --version</div>
+  </div>
+  <div class="cols c2" style="flex:none;align-items:stretch">
+    <div class="card y">
+      <h3>No git?</h3>
+      <p>Run <code>xcode-select --install</code> and accept the prompt. It installs Apple's command line tools, including git. No Homebrew needed.</p>
+    </div>
+    <div class="card">
+      <h3>No Node or npm?</h3>
+      <p>Download the <b>LTS</b> installer from nodejs.org and run it. npm comes with it. Then reopen the terminal and check again.</p>
+    </div>
+  </div>
+  <div class="footer"><span>From Figma to DESIGN.md</span><span class="pg"></span></div>
+</section>
+
+<!-- 2 Figma -->
+<section class="slide">
+  <div class="tag">Step 1 · Figma</div>
+  <h2>Open the Figma file</h2>
+  <div class="cols c2" style="flex:none;align-items:stretch">
+    <div>
+      <div class="step"><div class="num">1</div><p>Find the link sent to you<small>It's in your workshop invite and in the chat.</small></p></div>
+      <div class="step"><div class="num">2</div><p>Open it in your browser<small>The design system is the starting point for everything we do today.</small></p></div>
+    </div>
+    <div class="todo" style="align-self:start">
+      <b>Where is the link?</b>
+      We don't put it on a slide. Use the link sent by your facilitator, and paste it wherever a prompt says <code>&lt;FIGMA LINK&gt;</code>.
+    </div>
+  </div>
+  <div class="footer"><span>From Figma to DESIGN.md</span><span class="pg"></span></div>
+</section>
+
+<!-- 3 Open repo -->
+<section class="slide bg-beige">
+  <div class="tag">Step 2 · GitHub</div>
+  <h2>Open the repo</h2>
+  <div class="cols c2" style="flex:none;align-items:stretch">
+    <div class="card y">
+      <h3>What to do</h3>
+      <p>Open the repository in your browser and log in to GitHub if asked.</p>
+    </div>
+    <div class="card">
+      <h3>Good to know</h3>
+      <p>It's a template. We'll make your own copy of it in the next step, so you won't change the original.</p>
+    </div>
+  </div>
+  <div class="links" style="grid-template-columns:1fr">
+    <div><span>Repository</span><a class="lnk" style="font-size:44px" href="https://github.com/david-hellman/ai-upskilling-ds" target="_blank" rel="noopener">github.com/david-hellman/ai-upskilling-ds</a></div>
+  </div>
+  <div class="footer"><span>From Figma to DESIGN.md</span><span class="pg"></span></div>
+</section>
+
+<!-- 4 Use template -->
+<section class="slide">
+  <div class="tag">Step 2 · GitHub</div>
+  <h2 style="font-size:64px;margin-bottom:28px">Create your own copy</h2>
+  <div style="display:grid;grid-template-columns:1fr auto;gap:56px;height:500px">
+    <div class="shot" style="position:relative"><img style="position:absolute;top:0;right:0;width:1100px;height:auto;max-width:none" src="presentation-assets/repo-template-menu.png" alt="GitHub repository page with the Use this template menu open"></div>
+    <div class="shot"><img style="width:auto;height:100%" src="presentation-assets/create-from-template.png" alt="Create a new repository form with Include all branches on and visibility Public"></div>
+  </div>
+  <div class="mini-steps">
+    <div class="step"><div class="num">1</div><p>Use this template<small>then Create a new repository</small></p></div>
+    <div class="step"><div class="num">2</div><p>Include all branches<small>Toggle it on</small></p></div>
+    <div class="step"><div class="num">3</div><p>Give it a name</p></div>
+    <div class="step"><div class="num">4</div><p>Visibility: Public<small>See the note on the next slide</small></p></div>
+  </div>
+  <div class="footer"><span>From Figma to DESIGN.md</span><span class="pg"></span></div>
+</section>
+
+<!-- 5 Disclaimer -->
+<section class="slide bg-yellow">
+  <div class="tag">Step 2 · Before you press Create</div>
+  <h2>Why Public?</h2>
+  <div class="cols c2" style="flex:none;align-items:start">
+    <div class="card">
+      <h3>For today: Public</h3>
+      <p>Claude fetches files from your repo over plain https, with no login. That only works if the repo is public. Otherwise the fetch fails.</p>
+    </div>
+    <div class="card p">
+      <h3>Afterwards: Private is better</h3>
+      <p>Anyone on the internet can read a public repo. Once the workshop is done, switch it to Private in the repo's settings.</p>
+    </div>
+  </div>
+  <p style="margin-top:44px;font-size:38px;font-weight:600;max-width:1500px">Don't commit anything confidential to it: no client names, internal documents or the Figma link.</p>
+  <div class="footer"><span>From Figma to DESIGN.md</span><span class="pg"></span></div>
+</section>
+
+<!-- 6 Copy clone URL -->
+<section class="slide bg-beige">
+  <div class="tag">Step 3 · Clone</div>
+  <h2 style="margin-bottom:40px">Clone the repo</h2>
+  <div style="display:grid;grid-template-columns:1fr 1.3fr;gap:64px;align-items:start">
+    <div>
+      <div class="step"><div class="num">1</div><p>Open your new repo and press <code>Code</code></p></div>
+      <div class="step"><div class="num">2</div><p>Choose <code>HTTPS</code></p></div>
+      <div class="step"><div class="num">3</div><p>Copy the URL<small>Use the copy button next to it.</small></p></div>
+    </div>
+    <div class="shot"><img src="presentation-assets/clone-url.png" alt="GitHub Code menu with the HTTPS clone URL and copy button"></div>
+  </div>
+  <div class="footer"><span>From Figma to DESIGN.md</span><span class="pg"></span></div>
+</section>
+
+<!-- 7 Terminal clone -->
+<section class="slide">
+  <div class="tag">Step 3 · Clone</div>
+  <h2 style="font-size:64px;margin-bottom:36px;max-width:1680px">Open a terminal and clone the repo</h2>
+  <div class="step"><div class="num">1</div><p>Open a terminal<small>Create a folder for your repos if you don't have one.</small></p></div>
+  <div class="cmd" style="margin-bottom:36px">
+    <div><span class="p">$</span> mkdir -p ~/repos</div>
+    <div><span class="p">$</span> cd ~/repos</div>
+  </div>
+  <div class="step"><div class="num">2</div><p>Type <code>git clone</code>, then paste the URL you copied</p></div>
+  <div class="shot crop" style="height:170px"><img src="presentation-assets/terminal-clone.png" alt="Terminal with git clone and the repository URL"></div>
+  <div class="footer"><span>From Figma to DESIGN.md</span><span class="pg"></span></div>
+</section>
+
+<!-- 8 npm install -->
+<section class="slide bg-purple">
+  <div class="tag">Step 4 · Install</div>
+  <h2>Go into the repo and install</h2>
+  <div class="step"><div class="num">1</div><p>Go into the repo folder<small>It has the name you gave your repository.</small></p></div>
+  <div class="cmd" style="margin-bottom:44px"><div><span class="p">$</span> cd <span class="c">&lt;your-repo-name&gt;</span></div></div>
+  <div class="step"><div class="num">2</div><p>Install the dependencies<small>It takes a minute or two.</small></p></div>
+  <div class="cmd"><div><span class="p">$</span> npm install</div></div>
+  <div class="footer"><span>From Figma to DESIGN.md</span><span class="pg"></span></div>
+</section>
+
+<!-- 9 npm run dev -->
+<section class="slide bg-yellow">
+  <div class="tag">Step 4 · Run</div>
+  <h2 style="font-size:72px;margin-bottom:32px">Run the app</h2>
+  <div class="step" style="margin-bottom:20px"><div class="num">1</div><p>Start the dev server<small>Keep this terminal open. The app stops if you close it.</small></p></div>
+  <div class="cmd" style="margin-bottom:32px;padding:16px 36px"><div><span class="p">$</span> npm run dev</div></div>
+  <div class="step"><div class="num">2</div><p>Open the URL it prints in your browser<small>It looks like <code>http://localhost:5173</code>. Cmd-click the link in the terminal, or copy it into a browser tab.</small></p></div>
+  <div class="card" style="margin-top:0;max-width:1500px;padding:28px 44px">
+    <h3 style="margin-bottom:8px">You should see "Open assignments"</h3>
+    <p style="font-size:30px">It looks off-brand on purpose: blue, serif font, emoji icons and mixed buttons. We'll fix that with the design system.</p>
+  </div>
+  <div class="footer"><span>From Figma to DESIGN.md</span><span class="pg"></span></div>
+</section>
+
+<!-- 10 Start Claude -->
+<section class="slide">
+  <div class="tag">Step 5 · Start Claude</div>
+  <h2 style="font-size:64px;margin-bottom:28px">Start a session in the repo</h2>
+  <div class="cols c2" style="flex:none;align-items:start">
+    <div class="path">
+      <div class="ph">Claude Desktop</div>
+      <div class="pb">
+        <div class="step"><div class="num">1</div><p>Press <code>Code</code> at the top</p></div>
+        <div class="shot" style="width:560px"><img src="presentation-assets/desktop-code-button.png" alt="Claude Desktop Code toggle"></div>
+        <div class="step"><div class="num">2</div><p>Choose folder, then <code>Open folder…</code> and pick the repo</p></div>
+        <div class="shot" style="width:560px"><img src="presentation-assets/desktop-choose-folder.png" alt="Claude Desktop choose folder menu"></div>
+      </div>
+    </div>
+    <div class="path">
+      <div class="ph" style="background:var(--yellow)">Claude Code · terminal or IDE</div>
+      <div class="pb">
+        <div class="step"><div class="num">1</div><p>Open the repo folder<small>In a new terminal tab, since the first one runs the app. In an IDE, open the folder and its terminal.</small></p></div>
+        <div class="cmd"><span class="p">$</span> cd <span class="c">&lt;your-repo-name&gt;</span></div>
+        <div class="step" style="margin-top:14px"><div class="num">2</div><p>Start Claude</p></div>
+        <div class="cmd"><span class="p">$</span> claude</div>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>From Figma to DESIGN.md</span><span class="pg"></span></div>
+</section>
+
+<!-- 11 DESIGN.md prompt -->
+<section class="slide bg-beige">
+  <div class="tag">Step 6 · Figma to DESIGN.md</div>
+  <h2 style="font-size:64px;margin-bottom:24px">Ask Claude to write DESIGN.md</h2>
+  <p style="font-size:30px;margin-bottom:20px">Paste this prompt into your Claude session. Replace <code>&lt;FIGMA_LINK&gt;</code> with the link sent by your facilitator.</p>
+  <div class="prompt" style="font-size:38px;line-height:1.5;padding:40px 48px"><button class="copy" type="button">Copy</button><span class="txt">Using the Figma MCP and the design system in <mark>&lt;FIGMA_LINK&gt;</mark>, help me create a DESIGN.md in the repo root following the conventions from https://github.com/google-labs-code/design.md.git</span></div>
+  <div class="footer"><span>From Figma to DESIGN.md</span><span class="pg"></span></div>
+</section>
+
+<!-- 12 DESIGN.md result -->
+<section class="slide bg-yellow">
+  <div class="tag">Step 6 · Figma to DESIGN.md</div>
+  <h2>How do you know it worked?</h2>
+  <div class="cols c2" style="flex:none;align-items:start">
+    <div class="card">
+      <h3>Done when</h3>
+      <p><code>DESIGN.md</code> exists in the repo root, with front matter and all the sections. The first draft may still have lint warnings. We fix those next.</p>
+    </div>
+    <div class="card p">
+      <h3>No Figma access?</h3>
+      <p>Instead of the Figma MCP, tell Claude: "Read <code>fallback/figma-snapshot.json</code> and look at <code>fallback/screenshots/</code> instead."</p>
+    </div>
+  </div>
+  <div class="footer"><span>From Figma to DESIGN.md</span><span class="pg"></span></div>
+</section>
+
+<!-- 13 Lint -->
+<section class="slide">
+  <div class="tag">Step 7 · Check it</div>
+  <h2 style="font-size:72px;margin-bottom:32px">Lint it, then fix what it finds</h2>
+  <div class="step" style="margin-bottom:20px"><div class="num">1</div><p>Run the linter<small>In a terminal tab in the repo folder, or ask Claude to run it.</small></p></div>
+  <div class="cmd" style="margin-bottom:32px;padding:16px 36px"><div><span class="p">$</span> npm run lint:design</div></div>
+  <div class="step" style="margin-bottom:20px"><div class="num">2</div><p>Give the output to Claude and ask it to fix <code>DESIGN.md</code><small>Repeat until the summary says 0 errors and 0 warnings. Info messages are fine.</small></p></div>
+  <div class="card y" style="max-width:1500px;padding:28px 44px">
+    <h3 style="margin-bottom:8px">Why this step matters</h3>
+    <p style="font-size:30px">Claude's first draft won't be perfect. The linter is how we catch what went wrong, so we don't have to over-specify the prompt.</p>
+  </div>
+  <div class="footer"><span>From Figma to DESIGN.md</span><span class="pg"></span></div>
+</section>
+
+<!-- 14 Break it -->
+<section class="slide bg-purple">
+  <div class="tag">Step 7 · Break it on purpose</div>
+  <h2 style="font-size:72px;margin-bottom:32px">Does the linter really catch things?</h2>
+  <div class="step"><div class="num">1</div><p>In <code>DESIGN.md</code>, find the primary button under <code>components:</code><small>It has a lavender background and black text.</small></p></div>
+  <div class="step"><div class="num">2</div><p>Change its <code>textColor</code> to <code>"#FFFFFF"</code> and run the linter again</p></div>
+  <div class="step"><div class="num">3</div><p>Look for a <code>contrast-ratio</code> warning<small>White on lavender is about 2.4:1, which fails WCAG AA.</small></p></div>
+  <div class="step"><div class="num">4</div><p>Revert the change<small>You should be back at 0 errors and 0 warnings.</small></p></div>
+  <div class="footer"><span>From Figma to DESIGN.md</span><span class="pg"></span></div>
+</section>
+
+<!-- 15 Storybook before -->
+<section class="slide bg-yellow">
+  <div class="tag">Step 8 · Look first</div>
+  <h2 style="font-size:72px;margin-bottom:32px">See the components before you change them</h2>
+  <div class="step" style="margin-bottom:20px"><div class="num">1</div><p>Open a second terminal tab in the repo folder<small>The first tab keeps running the page (<code>npm run dev</code>).</small></p></div>
+  <div class="cmd" style="margin-bottom:32px;padding:16px 36px"><div><span class="p">$</span> npm run storybook</div></div>
+  <div class="step" style="margin-bottom:20px"><div class="num">2</div><p>Open <code>http://localhost:6006</code> and click <code>Button</code>, <code>Card</code> and <code>Icons</code> in the sidebar<small>Blue, serif font, square corners. This is the "before".</small></p></div>
+  <div class="step"><div class="num">3</div><p>Leave Storybook running<small>The next two steps change what it shows.</small></p></div>
+  <div class="footer"><span>From Figma to DESIGN.md</span><span class="pg"></span></div>
+</section>
+
+<!-- 16 Tokens page -->
+<section class="slide bg-purple">
+  <div class="tag">Step 9 · Show the tokens</div>
+  <h2 style="font-size:64px;margin-bottom:24px">Build a tokens page in Storybook</h2>
+  <p style="font-size:30px;margin-bottom:20px">Paste this prompt into your Claude session.</p>
+  <div class="prompt" style="font-size:38px;line-height:1.5;padding:40px 48px;margin-bottom:32px"><button class="copy" type="button">Copy</button><span class="txt">Add a Storybook page called Design system / Tokens that shows the colors, corner radii and typography from DESIGN.md. Finish with npm run build-storybook.</span></div>
+  <div class="card y" style="max-width:1500px;padding:28px 44px">
+    <h3 style="margin-bottom:8px">Done when</h3>
+    <p style="font-size:30px">The page shows your lavender colors, radii and Figtree. The components next to it are still blue. We fix that next.</p>
+  </div>
+  <div class="footer"><span>From Figma to DESIGN.md</span><span class="pg"></span></div>
+</section>
+
+<!-- 15 Apply DESIGN.md -->
+<section class="slide bg-beige">
+  <div class="tag">Step 10 · Apply it</div>
+  <h2 style="font-size:64px;margin-bottom:24px">Apply DESIGN.md to the page</h2>
+  <p style="font-size:30px;margin-bottom:20px">Paste this prompt into your Claude session.</p>
+  <div class="prompt" style="font-size:38px;line-height:1.5;padding:40px 48px;margin-bottom:32px"><button class="copy" type="button">Copy</button><span class="txt">Apply the following from my design system in DESIGN.md: theme tokens, Figtree font, the Button and Card components, and lucide-react icons instead of the emoji. Keep raw colors in a single source of truth only. Finish with npm run build.</span></div>
+  <div class="card y" style="max-width:1500px;padding:28px 44px">
+    <h3 style="margin-bottom:8px">Done when</h3>
+    <p style="font-size:30px">Reload the page and look at Storybook again. Colors, corner radii, font and icons match the Figma file, and the build passes.</p>
+  </div>
+  <div class="footer"><span>From Figma to DESIGN.md</span><span class="pg"></span></div>
+</section>
+
+<!-- 18 Keep your work -->
+<section class="slide bg-purple">
+  <div class="tag">After the session</div>
+  <h2 style="font-size:72px;margin-bottom:32px">Keep your work, make it private</h2>
+  <div class="step"><div class="num">1</div><p>Open your repo on GitHub and go to <code>Settings</code></p></div>
+  <div class="step"><div class="num">2</div><p>Under <code>Danger Zone</code>, choose <code>Change visibility</code> and pick <code>Private</code><small>Your work stays in your repo. Nothing is lost.</small></p></div>
+  <div class="card y" style="max-width:1500px;padding:28px 44px;margin-top:12px">
+    <h3 style="margin-bottom:8px">What you built today</h3>
+    <p style="font-size:30px">Figma design system, then <code>DESIGN.md</code>, then code, then checks. Try the same flow on your own design system.</p>
+  </div>
+  <div class="footer"><span>From Figma to DESIGN.md</span><span class="pg"></span></div>
+</section>
+
+</div></div>
+<div id="bar"></div>
+<div id="hint">← → / click to navigate · F for fullscreen</div>
+
+<script>
+const stage=document.getElementById('stage'),slides=[...document.querySelectorAll('.slide')],bar=document.getElementById('bar');
+let i=Math.max(0,Math.min(slides.length-1,parseInt(location.hash.slice(1)||'1')-1));
+function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform='scale('+s+')'}
+function show(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,k)=>s.classList.toggle('active',k===i));
+  document.querySelectorAll('.pg').forEach(e=>{const k=slides.indexOf(e.closest('.slide'));e.textContent=(k+1)+' / '+slides.length});
+  bar.style.width=((i+1)/slides.length*100)+'%';history.replaceState(null,'','#'+(i+1))}
+addEventListener('resize',fit);fit();show(i);
+addEventListener('keydown',e=>{
+  if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();show(i+1)}
+  else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();show(i-1)}
+  else if(e.key==='Home')show(0);else if(e.key==='End')show(slides.length-1);
+  else if(e.key==='f'||e.key==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}
+});
+addEventListener('click',e=>{const b=e.target.closest('.copy');if(!b)return;e.stopPropagation();
+  const t=b.parentElement.querySelector('.txt').innerText.trim();
+  const ok=()=>{b.textContent='Copied';b.classList.add('done');setTimeout(()=>{b.textContent='Copy';b.classList.remove('done')},1500)};
+  const fb=()=>{const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();ok()};
+  (navigator.clipboard?navigator.clipboard.writeText(t).then(ok,fb):fb())},true);
+addEventListener('click',e=>{if(e.target.closest('a'))return;show(e.clientX<innerWidth*0.25?i-1:i+1)});
+</script>
+</body>
+</html>

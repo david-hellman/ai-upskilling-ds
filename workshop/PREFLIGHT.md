@@ -4,8 +4,8 @@ Reply "ready" or "stuck: <check number>" to the facilitator.
 
 Claude and the Figma MCP: follow the existing pre-session instructions first. *(Facilitator: link them here. The location is still an open item.)*
 
-1. **Node.** Run `node -v`. It should print v22.12 or newer. If not, install the current LTS from https://nodejs.org.
-2. **Git.** Run `git --version`. It should print a version.
+1. **Node.** Run `node -v`. It should print v22.12 or newer. If not, download the current LTS installer (.pkg) from https://nodejs.org and run it. npm comes with it. No Homebrew needed. Reopen the terminal afterwards.
+2. **Git.** Run `git --version`. It should print a version. If not, a dialog offers to install Apple's command line tools (or run `xcode-select --install`) and accept it. No Homebrew needed. It is a large download and can take 5 to 15 minutes or more, which is why we do it the day before.
 3. **Figma MCP.** Paste this into Claude Code:
 
    > Call the Figma MCP `whoami` tool and tell me which plan and seat type I have (Full, Dev, View, Collab or free). Then make exactly one `get_metadata` call on the Figma file link your facilitator sent you (no node id), and tell me the page names it returns. Make no other Figma calls.

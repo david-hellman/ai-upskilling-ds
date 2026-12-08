@@ -14,9 +14,13 @@ Chain you will run: **Figma (source) -> `DESIGN.md` (agent-readable) -> code -> 
 
 The starting page is off-brand on purpose: blue, serif font, emoji icons and mixed buttons. When you are done, `npm run dev` and Storybook should look like the page on the right (colors, corner radii, font and icons match the Figma file).
 
-## Setup
+## How it works
 
-You need Node 22.12 or newer, git, and Claude (Claude Desktop or Claude Code) with the Figma MCP. Your facilitator sends the Figma link and the Claude setup instructions in the invite. They are not in this repo on purpose.
+About 30 minutes. Work in pairs and take turns driving. Each step has a prompt to paste into Claude and a **Done when** check. Stuck for more than 3 minutes? Ask your facilitator, or see [Stuck?](#stuck) below. Advanced? Skip the prompts: the **Goal** line of each step is enough.
+
+You need Node 22.12 or newer, git, and Claude (Claude Desktop or Claude Code) with the Figma MCP. Your facilitator sends the Figma link and the Claude setup instructions in the invite. They are not in this repo on purpose. Paste the Figma link wherever a prompt says `<FIGMA_LINK>`.
+
+### 1. Get your own copy and run it (about 4 min)
 
 1. Press **Use this template** > **Create a new repository** on GitHub. Turn on **Include all branches**, keep it **Public** for the session (Claude fetches files over https), and create it. Switch it to Private afterwards.
 2. Clone your copy and start it:
@@ -28,27 +32,78 @@ You need Node 22.12 or newer, git, and Claude (Claude Desktop or Claude Code) wi
    npm run dev
    ```
 
-   Open the URL it prints (usually http://localhost:5173). You should see the starting page above.
-3. Open the folder in Claude (Claude Desktop: **Code** > **Choose folder**, or run `claude` in a new terminal tab).
+3. Open the URL it prints (usually http://localhost:5173).
+4. Open the folder in Claude (Claude Desktop: **Code** > **Choose folder**, or run `claude` in a new terminal tab).
 
-## What you do
+**Done when:** the "Open assignments" page loads and looks like the starting picture above.
 
-| # | Step | Done when |
-|---|---|---|
-| 1 | Clone and run | The starting page loads |
-| 2 | Ask Claude to write `DESIGN.md` from the Figma file | `DESIGN.md` exists in the repo root |
-| 3 | `npm run lint:design`, fix what it finds, then break it on purpose | 0 errors and 0 warnings |
-| 4 | `npm run storybook`, then have Claude build a **Design system / Tokens** page from `DESIGN.md` | The page shows your tokens while `Button` and `Card` are still blue |
-| 5 | Apply `DESIGN.md` to the page | The build passes and no hardcoded colors are left |
-| 6 | Compare with the picture above and the Figma file | Colors, radii, font and icons match |
+### 2. Read Figma and write `DESIGN.md` (about 5 min)
 
-The prompts are in [`workshop/PARTICIPANT.md`](workshop/PARTICIPANT.md). No Figma access? Every step has a fallback that uses `fallback/` instead. Stuck? `git checkout solution` shows the finished result.
+**Goal:** a `DESIGN.md` in the repo root, built from the Figma file.
+
+```
+Using the Figma MCP and the design system in <FIGMA_LINK>, help me create a DESIGN.md in the repo root following the conventions from https://github.com/google-labs-code/design.md.git
+```
+
+**Done when:** `DESIGN.md` exists, with front matter and sections for colors, typography, components and more. The first draft may still have lint warnings. That is what step 3 is for.
+
+*No Figma access, or out of reads:* instead of the Figma MCP, tell Claude: "Read `fallback/figma-snapshot.json` and look at `fallback/screenshots/` instead."
+
+### 3. Lint it, then break it (about 5 min)
+
+```bash
+npm run lint:design
+```
+
+Paste the output to Claude and ask it to fix `DESIGN.md`. Repeat until the summary says **0 errors and 0 warnings** (info messages are fine).
+
+**Break it on purpose:** in `DESIGN.md`, find the primary button under `components:` (lavender background, black text). Change its `textColor` to `"#FFFFFF"` and lint again. You should see a `contrast-ratio` warning: white on lavender is about 2.4:1 and fails WCAG AA. Then revert it.
+
+**Done when:** you saw the warning, and lint is back to 0 errors and 0 warnings.
+
+### 4. Show the tokens in Storybook (about 5 min)
+
+**Goal:** see the design system in Storybook before you apply it to the components.
+
+In a second terminal tab in the repo folder (the first tab keeps running the page):
+
+```bash
+npm run storybook
+```
+
+Open the URL it prints (usually http://localhost:6006) and look at `Button`, `Card` and `Design system` > `Icons`. The components are blue with a serif font and square corners. Leave Storybook running, then paste this into Claude:
+
+```
+Add a Storybook page called Design system / Tokens that shows the colors, corner radii and typography from DESIGN.md. Finish with npm run build-storybook.
+```
+
+**Done when:** `Design system` > `Tokens` shows your lavender colors, radii and Figtree, while `Button` and `Card` are still blue. The next step fixes that.
+
+### 5. Apply `DESIGN.md` to the page (about 8 min)
+
+**Goal:** the page uses the design system.
+
+```
+Apply the following from my design system in DESIGN.md: theme tokens, Figtree font, the Button and Card components, and lucide-react icons instead of the emoji. Keep raw colors in a single source of truth only. Finish with npm run build.
+```
+
+**Done when:** you reload the page and Storybook, and colors, corner radii, font and icons match the Figma file and the "End" picture above. The build passes.
+
+### Stuck?
+
+- Step 2 has a fallback (see above). For any step, `git checkout solution` shows the finished result.
+- `npm install` fails with `EPERM` on `~/.npm`: run `sudo chown -R $(id -u):$(id -g) ~/.npm` once.
+- Node too old (a build error from Vite): install the current LTS from https://nodejs.org.
+
+### Keep your work (optional, after the session)
+
+Your repo is public. Switch it to Private afterwards: GitHub > your repo > Settings > General > Danger Zone > Change visibility.
 
 ## Branches and folders
 
 - `main`: the starting point. `solution`: the finished result, including the golden `DESIGN.md` and the Tokens page.
 - `fallback/`: an offline snapshot of the Figma file (`figma-snapshot.json`) and screenshots, including the before and after pictures above.
-- `workshop/`: the participant guide, the day-before checklist ([`PREFLIGHT.md`](workshop/PREFLIGHT.md)) and the slide deck (`presentation.html`). Running the workshop yourself? Ask the owner for the facilitator kit: it is not in this public repo.
+- `workshop/`: the day-before checklist ([`PREFLIGHT.md`](workshop/PREFLIGHT.md)) and the slide deck (`presentation.html`). Running the workshop yourself? Ask the owner for the facilitator kit: it is not in this public repo.
 - `scripts/check-public.sh`: checks that nothing sensitive is about to be published.
 
 ## Stack and licenses

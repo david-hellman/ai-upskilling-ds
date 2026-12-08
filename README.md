@@ -48,7 +48,7 @@ The prompts are in [`workshop/PARTICIPANT.md`](workshop/PARTICIPANT.md). No Figm
 
 - `main`: the starting point. `solution`: the finished result, including the golden `DESIGN.md` and the Tokens page.
 - `fallback/`: an offline snapshot of the Figma file (`figma-snapshot.json`) and screenshots, including the before and after pictures above.
-- `workshop/`: guides and the slide deck (`presentation.html`). Facilitators: [`FACILITATOR.md`](workshop/FACILITATOR.md). Day before: [`PREFLIGHT.md`](workshop/PREFLIGHT.md).
+- `workshop/`: the participant guide, the day-before checklist ([`PREFLIGHT.md`](workshop/PREFLIGHT.md)) and the slide deck (`presentation.html`). Running the workshop yourself? Ask the owner for the facilitator kit: it is not in this public repo.
 - `scripts/check-public.sh`: checks that nothing sensitive is about to be published.
 
 ## Stack and licenses

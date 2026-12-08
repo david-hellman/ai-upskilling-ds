@@ -1,10 +1,18 @@
-/* The only file that may contain raw color values. */
+/* The only file that may contain raw color values. Mirrors DESIGN.md. */
 @theme {
-  --color-brand: #2563eb;
-  --color-brand-dark: #1d4ed8;
-  --color-ink: #1f2937;
-  --color-page: #eef2f7;
-  --color-card: #ffffff;
-  --color-line: #cbd5e1;
-  --font-sans: Georgia, 'Times New Roman', serif;
+  --color-primary: #a29aff;
+  --color-on-primary: #000000;
+  --color-secondary: #000000;
+  --color-on-secondary: #ffffff;
+  --color-accent: #785af2;
+  --color-tint: #dedbff;
+  --color-highlight: #fff400;
+  --color-background: #f7f7f7;
+  --color-surface: #ffffff;
+  --color-on-surface: #000000;
+  --font-sans: 'Figtree Variable', sans-serif;
+  --tracking-h1: -1.4px;
+  --radius-sm: 6px;
+  --radius-card: 24px;
+  --radius-pill: 9999px;
 }

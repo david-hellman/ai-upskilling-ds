@@ -1,13 +1,7 @@
 import { useState } from 'react'
 import { Button } from './components/Button'
 import { Card } from './components/Card'
-
-// TODO: move these into the theme
-const legacy = {
-  header: '#1e3a8a',
-  badge: '#fde68a',
-  cta: '#a29aff',
-}
+import { ArrowRight, MapPin, Search } from 'lucide-react'
 
 const assignments = [
   { id: 1, title: 'Data platform lead', tag: 'Remote', text: 'Shape the data platform for a mid-sized retailer and coach a team of six engineers.' },
@@ -25,17 +19,16 @@ export default function App() {
   )
   return (
     <div>
-      <header style={{ background: legacy.header }} className="px-6 py-4 text-white">
-        <h1 className="text-2xl">Open assignments</h1>
+      <header className="bg-secondary px-6 py-4 text-on-secondary">
+        <h1 className="text-[56px] leading-[1.1] font-extrabold tracking-[var(--tracking-h1)]">Open assignments</h1>
       </header>
       <main className="mx-auto max-w-5xl p-6">
-        <p className="mb-4 max-w-xl">
+        <p className="mb-4 max-w-xl text-lg">
           Find an assignment that fits what you want to learn next.
-          <span style={{ background: legacy.badge }} className="ml-2 px-1 text-xs">NEW</span>
         </p>
         <div className="mb-6 flex items-center gap-3">
-          <label className="flex flex-1 items-center gap-2 rounded-sm border border-line bg-card px-2 py-1">
-            <span aria-hidden>🔍</span>
+          <label className="flex flex-1 items-center gap-2 rounded-pill bg-surface px-6 py-1 leading-8">
+            <Search size={20} strokeWidth={2} aria-hidden />
             <input
               className="flex-1 outline-none"
               placeholder="Search assignments"
@@ -43,21 +36,16 @@ export default function App() {
               onChange={(e) => setQuery(e.target.value)}
             />
           </label>
-          <button
-            style={{ background: legacy.cta }}
-            className="rounded-sm px-3 py-1 text-white"
-          >
-            Post an assignment
-          </button>
-          <Button size="sm">Subscribe</Button>
+          <Button>Post an assignment</Button>
+          <Button variant="secondary">Subscribe</Button>
         </div>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {shown.map((a) => (
             <Card
               key={a.id}
               title={a.title}
-              tag={`📍 ${a.tag}`}
-              action={<button className="rounded-sm border border-line px-2 py-1 text-sm">Read more →</button>}
+              tag={<><MapPin size={16} strokeWidth={2} aria-hidden />{a.tag}</>}
+              action={<Button variant="secondary">Read more <ArrowRight size={20} strokeWidth={2} aria-hidden /></Button>}
             >
               {a.text}
             </Card>

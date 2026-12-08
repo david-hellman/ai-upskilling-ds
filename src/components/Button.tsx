@@ -2,18 +2,16 @@ import type { ButtonHTMLAttributes } from 'react'
 
 type Props = ButtonHTMLAttributes<HTMLButtonElement> & {
   variant?: 'primary' | 'secondary'
-  size?: 'sm' | 'md'
 }
 
-export function Button({ variant = 'primary', size = 'md', className = '', ...rest }: Props) {
+export function Button({ variant = 'primary', className = '', ...rest }: Props) {
   const look =
     variant === 'primary'
-      ? 'bg-brand text-white hover:bg-brand-dark'
-      : 'bg-card text-brand border border-brand'
-  const dims = size === 'sm' ? 'px-2 py-1 text-sm' : 'px-4 py-2 text-base'
+      ? 'bg-primary text-on-primary'
+      : 'bg-secondary text-on-secondary'
   return (
     <button
-      className={`rounded-sm ${dims} ${look} disabled:opacity-50 ${className}`}
+      className={`inline-flex items-center justify-center gap-2 rounded-pill px-6 py-1 text-base leading-8 font-semibold ${look} disabled:bg-tint disabled:text-on-surface disabled:opacity-60 ${className}`}
       {...rest}
     />
   )

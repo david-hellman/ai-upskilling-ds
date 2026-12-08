@@ -1,6 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Card } from './Card'
-import { Button } from './Button'
 
 const meta: Meta<typeof Card> = {
   title: 'Card',
@@ -9,12 +8,12 @@ const meta: Meta<typeof Card> = {
     title: 'Card title',
     tag: 'Tag',
     children: 'Short supporting text for the card, two or three lines at most.',
-    action: <Button variant="secondary" size="sm">Action</Button>,
+    action: 'Action',
   },
 }
 export default meta
 type Story = StoryObj<typeof Card>
 
 export const Default: Story = {}
-export const WithoutTag: Story = { args: { tag: undefined } }
-export const WithoutAction: Story = { args: { action: undefined } }
+export const Muted: Story = { args: { variant: 'muted' } }
+export const Featured: Story = { args: { variant: 'featured' } }

@@ -2,7 +2,7 @@
 
 Reply "ready" or "stuck: <check number>" to the facilitator.
 
-Claude and the Figma MCP: follow the existing pre-session instructions first. *(Facilitator: link them here. The location is still an open item.)*
+Claude and the Figma MCP: follow the pre-session instructions your facilitator sent with the invite first. The link is not in this repo on purpose, because the repo is public.
 
 1. **Node.** Run `node -v`. It should print v22.12 or newer. If not, download the current LTS installer (.pkg) from https://nodejs.org and run it. npm comes with it. No Homebrew needed. Reopen the terminal afterwards.
 2. **Git.** Run `git --version`. It should print a version. If not, a dialog offers to install Apple's command line tools (or run `xcode-select --install`) and accept it. No Homebrew needed. It is a large download and can take 5 to 15 minutes or more, which is why we do it the day before.

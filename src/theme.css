@@ -1,0 +1,10 @@
+/* The only file that may contain raw color values. */
+@theme {
+  --color-brand: #2563eb;
+  --color-brand-dark: #1d4ed8;
+  --color-ink: #1f2937;
+  --color-page: #eef2f7;
+  --color-card: #ffffff;
+  --color-line: #cbd5e1;
+  --font-sans: Georgia, 'Times New Roman', serif;
+}

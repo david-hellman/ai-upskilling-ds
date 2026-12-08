@@ -1,0 +1,86 @@
+{
+  "source": {
+    "capturedOn": "2026-12-08",
+    "nodes": { "tokens": "5:2", "button": "4:37", "card": "4:57", "brandNotes": "5:81" }
+  },
+  "variables": {
+    "var(--color-primary)": "#a29aff",
+    "var(--color-on-primary)": "#000000",
+    "var(--color-secondary)": "#000000",
+    "var(--color-on-secondary)": "#ffffff",
+    "var(--color-accent)": "#785af2",
+    "var(--color-tint)": "#dedbff",
+    "var(--color-highlight)": "#fff400",
+    "var(--color-background)": "#f7f7f7",
+    "var(--color-surface)": "#ffffff",
+    "var(--color-on-surface)": "#000000",
+    "var(--font-sans)": "Figtree",
+    "var(--text-h1)": "56",
+    "var(--text-h2)": "48",
+    "var(--text-body-lg)": "18",
+    "var(--text-body)": "16",
+    "var(--font-weight-regular)": "400",
+    "var(--font-weight-semibold)": "600",
+    "var(--font-weight-extrabold)": "800",
+    "var(--tracking-h1)": "-1.4",
+    "var(--spacing-xs)": "4",
+    "var(--spacing-sm)": "8",
+    "var(--spacing-md)": "16",
+    "var(--spacing-lg)": "24",
+    "var(--radius-sm)": "6",
+    "var(--radius-card)": "24",
+    "var(--radius-pill)": "9999"
+  },
+  "components": {
+    "Button": {
+      "description": "Pill button. Primary = lavender with black text (never white). Secondary = black with white text. Disabled = tint, 60% opacity.",
+      "common": { "layout": "horizontal, centered", "padding": "spacing-xs vertical, spacing-lg horizontal", "radius": "radius-pill", "label": { "size": "text-body", "weight": "font-weight-semibold", "lineHeight": "32px", "family": "font-sans" } },
+      "variants": {
+        "Style=Primary": { "fill": "color-primary", "text": "color-on-primary", "opacity": 1 },
+        "Style=Secondary": { "fill": "color-secondary", "text": "color-on-secondary", "opacity": 1 },
+        "Style=Disabled": { "fill": "color-tint", "text": "color-on-surface", "opacity": 0.6 }
+      }
+    },
+    "Card": {
+      "description": "Content card, 24px radius. Slots: Tag, Title, Body, Action. Styles: Default (surface), Muted (background), Featured (yellow highlight bar).",
+      "common": {
+        "layout": "vertical, width 360, gap spacing-md",
+        "padding": "spacing-lg",
+        "radius": "radius-card",
+        "slots": {
+          "Tag": { "fill": "color-tint", "text": "color-on-surface", "radius": "radius-pill", "padding": "spacing-xs vertical, spacing-sm horizontal", "type": "text-body / semibold" },
+          "Title": { "text": "color-on-surface", "type": "text-body-lg / extrabold" },
+          "Body": { "text": "color-on-surface", "type": "text-body / regular" },
+          "Action": { "text": "color-accent", "type": "text-body / semibold" }
+        }
+      },
+      "variants": {
+        "Style=Default": { "fill": "color-surface" },
+        "Style=Muted": { "fill": "color-background" },
+        "Style=Featured": { "fill": "color-surface", "extra": "4px bar across the top, fill color-highlight" }
+      }
+    }
+  },
+  "brandNotes": {
+    "Voice": [
+      "Plain, direct and warm. Short sentences and active verbs.",
+      "Speak to the reader as \"you\". Say what something does, not how great it is.",
+      "Sentence case for headings, buttons and labels."
+    ],
+    "Do": [
+      "Use black text on lavender buttons.",
+      "Keep one primary button per view.",
+      "Use pill buttons and 24px rounded cards consistently.",
+      "Use yellow only as a text accent, never as a background."
+    ],
+    "Don't": [
+      "Don't put white text on lavender: the contrast is about 2.4:1 and fails WCAG AA.",
+      "Don't mix pill and square buttons on one page.",
+      "Don't use emoji or text glyphs as icons.",
+      "Don't hardcode hex values: use the tokens."
+    ],
+    "Iconography": [
+      "Lucide icons: 24px, 2px stroke, round caps and joins, in the current text color."
+    ]
+  }
+}

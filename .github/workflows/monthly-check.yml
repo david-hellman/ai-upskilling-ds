@@ -1,0 +1,19 @@
+name: monthly-check
+on:
+  schedule:
+    - cron: '17 6 3 * *'
+  workflow_dispatch:
+jobs:
+  solution:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: solution
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm run build
+      - run: npm run build-storybook
+      - run: npm run lint:design

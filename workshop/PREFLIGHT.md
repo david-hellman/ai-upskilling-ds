@@ -1,0 +1,22 @@
+# Preflight (do this the day before, about 10 minutes)
+
+Reply "ready" or "stuck: <check number>" to the facilitator.
+
+Claude and the Figma MCP: follow the existing pre-session instructions first. *(Facilitator: link them here. The location is still an open item.)*
+
+1. **Node.** Run `node -v`. It should print v22.12 or newer. If not, install the current LTS from https://nodejs.org.
+2. **Git.** Run `git --version`. It should print a version.
+3. **Figma MCP.** Paste this into Claude Code:
+
+   > Call the Figma MCP `whoami` tool and tell me which plan and seat type I have (Full, Dev, View, Collab or free). Then make exactly one `get_metadata` call on the Figma file link your facilitator sent you (no node id), and tell me the page names it returns. Make no other Figma calls.
+
+   Done when you can read the file's page names. If you have a View, Collab or free seat you have **20 Figma reads per month**. The workshop needs about 5, so check you have not used them up. If you cannot reach the file, you will use the offline `fallback/` path, which is fine.
+4. **Optional, recommended on good wifi:**
+   ```bash
+   git clone https://github.com/david-hellman/ai-upskilling-ds.git
+   cd ai-upskilling-ds
+   npm install
+   ```
+   If `npm install` fails with `EPERM` on `~/.npm`, run `sudo chown -R $(id -u):$(id -g) ~/.npm` once.
+
+Stuck on any check? Come to the optional 15-minute setup clinic before the session, or just start the session and use the fallback path.

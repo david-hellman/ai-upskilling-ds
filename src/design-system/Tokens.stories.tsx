@@ -29,7 +29,7 @@ function Tokens() {
         <div style={grid}>
           {group('color').map((t) => (
             <div key={t.name}>
-              <div style={{ height: 72, borderRadius: 12, background: `var(--${t.name})`, border: '1px solid #0002' }} />
+              <div style={{ height: 72, borderRadius: 12, background: `var(--${t.name})`, border: '1px solid color-mix(in srgb, var(--color-on-surface) 13%, transparent)' }} />
               <div style={{ marginTop: 8, fontWeight: 600 }}>{t.name.replace('color-', '')}</div>
               <div style={label}>{t.value}</div>
             </div>

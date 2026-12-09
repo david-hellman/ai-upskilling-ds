@@ -16,7 +16,7 @@ The starting page is off-brand on purpose: blue, serif font, emoji icons and mix
 
 ## How it works
 
-About 30 minutes. Work in pairs and take turns driving. Each step has a prompt to paste into Claude and a **Done when** check. Stuck for more than 3 minutes? Ask your facilitator, or see [Stuck?](#stuck) below. Advanced? Skip the prompts: the **Goal** line of each step is enough.
+About 30 minutes. Work in pairs and take turns driving. Each step has a prompt to paste into Claude and a **Done when** check. Stuck for more than 3 minutes? Ask your facilitator, or see [Stuck?](#stuck) below. Advanced? Skip the prompts: the **Goal** line of each step is enough, and there is an optional [bonus](#bonus-turn-it-into-a-skill-about-10-15-min) at the end.
 
 You need Node 22.12 or newer, git, and Claude (Claude Desktop or Claude Code) with the Figma MCP. Your facilitator sends the Figma link and the Claude setup instructions in the invite. They are not in this repo on purpose. Paste the Figma link wherever a prompt says `<FIGMA_LINK>`.
 
@@ -89,6 +89,34 @@ Apply the following from my design system in DESIGN.md: theme tokens, Figtree fo
 
 **Done when:** you reload the page and Storybook, and colors, corner radii, font and icons match the Figma file and the "End" picture above. The build passes.
 
+### Bonus: turn it into a skill (about 10-15 min)
+
+**Goal:** a project skill that tells Claude *how* to work in this design system, so it applies `DESIGN.md` without being asked. `DESIGN.md` says what the design is. The skill says which steps to follow and what to check.
+
+1. Install Anthropic's `skill-creator` plugin for this repo only, then reload plugins in your Claude session:
+
+   ```bash
+   claude plugin install skill-creator@claude-plugins-official --scope local
+   ```
+
+   In the session, run `/reload-plugins`. In Claude Desktop use **+** > Add plugins > skill-creator > local scope. If the marketplace is missing, run `/plugin marketplace add anthropics/claude-plugins-official`.
+
+2. Ask Claude to write the skill with you:
+
+   ```
+   Use the skill-creator to help me create a project skill at .claude/skills/design-system/SKILL.md for working in this repo's design system. Anyone adding or changing UI should follow DESIGN.md. Interview me briefly, point to DESIGN.md instead of copying values, use two test prompts, and skip description optimization and packaging.
+   ```
+
+   If Claude doesn't see the new skill, run `/reload-skills`, then restart Claude.
+
+3. Test it on a task with a trap. The palette has no green or red:
+
+   ```
+   Add a status badge (Open, Closed, Draft) to each assignment card on the page.
+   ```
+
+**Done when:** Claude reuses your tokens, or proposes a new one in `DESIGN.md` and lints it. No raw colors outside `src/theme.css`, `npm run lint:design` is at 0 errors and 0 warnings, and the build passes. You can say what the skill changed. The `solution` branch has a reference skill at `.claude/skills/design-system/SKILL.md` to compare with.
+
 ### Stuck?
 
 - Step 2 has a fallback (see above). For any step, `git checkout solution` shows the finished result.
@@ -101,7 +129,7 @@ Your repo is public. Switch it to Private afterwards: GitHub > your repo > Setti
 
 ## Branches and folders
 
-- `main`: the starting point. `solution`: the finished result, including the golden `DESIGN.md` and the Tokens page.
+- `main`: the starting point. `solution`: the finished result, including the golden `DESIGN.md`, the Tokens page and a reference design system skill for the bonus.
 - `fallback/`: an offline snapshot of the Figma file (`figma-snapshot.json`) and screenshots, including the before and after pictures above.
 - `workshop/`: the day-before checklist ([`PREFLIGHT.md`](workshop/PREFLIGHT.md)) and the slide deck (`presentation.html`). Running the workshop yourself? Ask the owner for the facilitator kit: it is not in this public repo.
 - `scripts/check-public.sh`: checks that nothing sensitive is about to be published.

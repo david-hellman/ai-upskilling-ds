@@ -399,6 +399,55 @@ body:hover #hint{opacity:1}
     <h3 style="margin-bottom:8px">What you built today</h3>
     <p style="font-size:30px">Figma design system, then <code>DESIGN.md</code>, then code, then checks. Try the same flow on your own design system.</p>
   </div>
+  <p style="font-size:30px;margin-top:36px"><b>Done early?</b> Keep going: the next slides are an optional bonus.</p>
+  <div class="footer"><span>From Figma to DESIGN.md</span><span class="pg"></span></div>
+</section>
+
+<!-- 20 Bonus: why a skill -->
+<section class="slide bg-yellow">
+  <div class="tag">Bonus · Make it a skill</div>
+  <h2 style="font-size:72px;margin-bottom:40px">You have DESIGN.md. Why add a skill?</h2>
+  <div class="cols c2" style="flex:none;margin-bottom:40px">
+    <div class="card"><h3>DESIGN.md</h3><p><b>What</b> the design is. Colors, type, components. Checked by the linter, readable by any tool.</p></div>
+    <div class="card p"><h3>A skill</h3><p><b>How</b> to work in this repo. The steps, the order and the checks, plus what to do when the system is missing something.</p></div>
+  </div>
+  <p style="font-size:34px;max-width:1500px">Claude doesn't open <code>DESIGN.md</code> on its own. A skill's description is the trigger that makes it look, even when nobody remembers to ask.</p>
+  <div class="footer"><span>From Figma to DESIGN.md</span><span class="pg"></span></div>
+</section>
+
+<!-- 21 Bonus: install skill-creator -->
+<section class="slide bg-purple">
+  <div class="tag">Bonus · Set up</div>
+  <h2 style="font-size:72px;margin-bottom:32px">Install the skill-creator plugin</h2>
+  <div class="step" style="margin-bottom:20px"><div class="num">1</div><p>Install it for this repo only (local scope)<small>Claude Desktop: <b>+</b> next to the prompt box, then Add plugins, skill-creator, local scope.</small></p></div>
+  <div class="cmd" style="margin-bottom:32px;padding:16px 36px;font-size:30px"><div><span class="p">$</span> claude plugin install skill-creator@claude-plugins-official --scope local</div></div>
+  <div class="step" style="margin-bottom:20px"><div class="num">2</div><p>Reload plugins in your Claude session: <code>/reload-plugins</code><small>Marketplace missing? Run <code>/plugin marketplace add anthropics/claude-plugins-official</code> first.</small></p></div>
+  <div class="footer"><span>From Figma to DESIGN.md</span><span class="pg"></span></div>
+</section>
+
+<!-- 22 Bonus: create the skill -->
+<section class="slide bg-beige">
+  <div class="tag">Bonus · Create it</div>
+  <h2 style="font-size:64px;margin-bottom:24px">Ask Claude to write the skill with you</h2>
+  <p style="font-size:30px;margin-bottom:20px">Paste this prompt into your Claude session.</p>
+  <div class="prompt" style="font-size:38px;line-height:1.5;padding:40px 48px;margin-bottom:32px"><button class="copy" type="button">Copy</button><span class="txt">Use the skill-creator to help me create a project skill at .claude/skills/design-system/SKILL.md for working in this repo's design system. Anyone adding or changing UI should follow DESIGN.md. Interview me briefly, point to DESIGN.md instead of copying values, use two test prompts, and skip description optimization and packaging.</span></div>
+  <div class="card y" style="max-width:1500px;padding:28px 44px">
+    <h3 style="margin-bottom:8px">Done when</h3>
+    <p style="font-size:30px">A <code>SKILL.md</code> exists with a clear description and steps. If Claude doesn't see it, run <code>/reload-skills</code>, then restart Claude.</p>
+  </div>
+  <div class="footer"><span>From Figma to DESIGN.md</span><span class="pg"></span></div>
+</section>
+
+<!-- 23 Bonus: trap test -->
+<section class="slide bg-purple">
+  <div class="tag">Bonus · Test it</div>
+  <h2 style="font-size:64px;margin-bottom:24px">Give it a task with a trap</h2>
+  <p style="font-size:30px;margin-bottom:20px">The palette has no green or red. Paste this prompt and watch what Claude does.</p>
+  <div class="prompt" style="font-size:38px;line-height:1.5;padding:40px 48px;margin-bottom:32px"><button class="copy" type="button">Copy</button><span class="txt">Add a status badge (Open, Closed, Draft) to each assignment card on the page.</span></div>
+  <div class="card y" style="max-width:1500px;padding:28px 44px">
+    <h3 style="margin-bottom:8px">Done when</h3>
+    <p style="font-size:30px">Claude reuses your tokens, or proposes a new one in <code>DESIGN.md</code> and lints it. No raw colors outside <code>src/theme.css</code>, and the build passes. Can you say what the skill changed?</p>
+  </div>
   <div class="footer"><span>From Figma to DESIGN.md</span><span class="pg"></span></div>
 </section>
 

@@ -11,7 +11,8 @@ Claude and the Figma MCP: follow the pre-session instructions your facilitator s
    > Call the Figma MCP `whoami` tool and tell me which plan and seat type I have (Full, Dev, View, Collab or free). Then make exactly one `get_metadata` call on the Figma file link your facilitator sent you (no node id), and tell me the page names it returns. Make no other Figma calls.
 
    Done when you can read the file's page names. If you have a View, Collab or free seat you have **20 Figma reads per month**. The workshop needs about 5, so check you have not used them up. If you cannot reach the file, you will use the offline `fallback/` path, which is fine.
-4. **Optional, recommended on good wifi:**
+4. **Optional, only if you want to try the bonus:** the skill-creator plugin. Run `claude plugin install skill-creator@claude-plugins-official --scope local` in the repo folder (Claude Desktop: **+** > Add plugins). If the marketplace is missing, run `/plugin marketplace add anthropics/claude-plugins-official` in Claude Code first. Skipping this is fine: you can install it during the session.
+5. **Optional, recommended on good wifi:**
    ```bash
    git clone https://github.com/david-hellman/ai-upskilling-ds.git
    cd ai-upskilling-ds

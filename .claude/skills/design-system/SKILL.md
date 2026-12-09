@@ -1,6 +1,6 @@
 ---
 name: design-system
-description: Use when adding or changing UI in this repo: pages, components, styles, icons or Storybook stories. Makes sure the work follows DESIGN.md, reuses the existing Button and Card, keeps raw colors in src/theme.css only, and ends with the design checks.
+description: Use when adding or changing UI in this repo (pages, components, styles, icons or Storybook stories). Makes sure the work follows DESIGN.md, reuses the existing Button and Card, keeps raw colors in src/theme.css only, and ends with the design checks.
 ---
 
 # Working in this design system
